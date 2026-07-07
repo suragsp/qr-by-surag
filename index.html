@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>QR by Surag — Custom QR Code Generator</title>
+<meta name="description" content="QR by Surag is a browser-based QR code generator by Surag Patel with custom colors, logo support, downloads, printing, and social links." />
+
+<link rel="icon" href="Logo.png" />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<header class="topbar">
+  <a class="brand" href="#home" aria-label="QR by Surag Home">
+    <img src="Logo.png" alt="QR by Surag logo" class="brand__logo" />
+    <div>
+      <span class="brand__name">QR by Surag</span>
+      <span class="brand__tag">Smart QR Generator</span>
+    </div>
+  </a>
+
+  <nav class="nav" aria-label="Main navigation">
+    <a href="#home">Home</a>
+    <a href="#contact">Contact Me</a>
+    <a href="https://github.com/suragsp/" target="_blank" rel="noopener">GitHub</a>
+    <a href="https://www.linkedin.com/in/suragsp/" target="_blank" rel="noopener">LinkedIn</a>
+  </nav>
+</header>
+
+<main id="home" class="layout">
+
+  <section class="panel panel--paper" aria-label="QR code settings">
+    <div class="panel__intro">
+      <p class="eyebrow">Free browser-based tool</p>
+      <h1>Make a stylish QR code in seconds.</h1>
+      <p>Paste a link or text, customize the design, add a logo, then download or print your QR code. Everything runs locally in your browser.</p>
+    </div>
+
+    <div class="field">
+      <label for="text-input">Destination</label>
+      <textarea id="text-input" rows="2" placeholder="https://your-site.com or any text"></textarea>
+      <div class="field__meta">
+        <span id="char-count">0 characters</span>
+        <span id="contrast-warning" class="warning" hidden>⚠ Low contrast — may not scan</span>
+      </div>
+    </div>
+
+    <div class="field-row">
+      <div class="field field--half">
+        <label for="fg-color">Foreground</label>
+        <div class="color-input">
+          <input type="color" id="fg-color" value="#111827" />
+          <input type="text" id="fg-color-text" value="#111827" maxlength="7" />
+        </div>
+      </div>
+      <div class="field field--half">
+        <label class="checkbox-label" for="gradient-toggle">
+          <input type="checkbox" id="gradient-toggle" checked />
+          Gradient to
+        </label>
+        <div class="color-input">
+          <input type="color" id="fg-color-2" value="#2563EB" />
+          <input type="text" id="fg-color-2-text" value="#2563EB" maxlength="7" />
+        </div>
+      </div>
+    </div>
+
+    <div class="field">
+      <label for="bg-color">Background</label>
+      <div class="color-input">
+        <input type="color" id="bg-color" value="#F8FAFC" />
+        <input type="text" id="bg-color-text" value="#F8FAFC" maxlength="7" />
+      </div>
+    </div>
+
+    <div class="field">
+      <label>Palette presets</label>
+      <div class="swatch-row" id="preset-row" role="list"></div>
+    </div>
+
+    <div class="field-row">
+      <div class="field field--half">
+        <label>Dot style</label>
+        <div class="option-group" id="dot-style-group">
+          <button type="button" class="option-btn" data-value="square">Square</button>
+          <button type="button" class="option-btn is-active" data-value="rounded">Rounded</button>
+          <button type="button" class="option-btn" data-value="dots">Dots</button>
+        </div>
+      </div>
+      <div class="field field--half">
+        <label>Eye style</label>
+        <div class="option-group" id="eye-style-group">
+          <button type="button" class="option-btn" data-value="square">Square</button>
+          <button type="button" class="option-btn is-active" data-value="rounded">Rounded</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="field">
+      <label>Error correction <span class="field__hint" id="error-hint">(Medium)</span></label>
+      <div class="option-group option-group--four" id="error-level-group">
+        <button type="button" class="option-btn" data-value="L">L · 7%</button>
+        <button type="button" class="option-btn is-active" data-value="M">M · 15%</button>
+        <button type="button" class="option-btn" data-value="Q">Q · 25%</button>
+        <button type="button" class="option-btn" data-value="H">H · 30%</button>
+      </div>
+    </div>
+
+    <div class="field">
+      <label for="logo-input">Brand mark / logo <span class="field__hint">(optional)</span></label>
+      <div class="logo-row">
+        <label class="file-btn" for="logo-input">Choose image</label>
+        <input type="file" id="logo-input" accept="image/png,image/jpeg,image/svg+xml,image/webp" hidden />
+        <span id="logo-filename" class="logo-filename">No file selected</span>
+        <button type="button" id="logo-clear" class="text-btn" hidden>Remove</button>
+      </div>
+      <div class="slider-row" id="logo-size-row" hidden>
+        <label for="logo-size">Logo size</label>
+        <input type="range" id="logo-size" min="12" max="30" value="22" />
+        <span id="logo-size-value">22%</span>
+      </div>
+    </div>
+
+    <div class="field">
+      <label for="size-select">Export size</label>
+      <select id="size-select">
+        <option value="512">512 × 512 px</option>
+        <option value="1024" selected>1024 × 1024 px</option>
+        <option value="2048">2048 × 2048 px (print)</option>
+      </select>
+    </div>
+
+    <div class="button-row">
+      <button type="button" id="download-png" class="btn btn--primary">Download PNG</button>
+      <button type="button" id="download-svg" class="btn btn--secondary">Download SVG</button>
+      <button type="button" id="print-qr" class="btn btn--secondary">Print QR</button>
+      <button type="button" id="copy-link" class="btn btn--ghost">Copy Link</button>
+    </div>
+
+    <div class="field history-block">
+      <label>Recent codes</label>
+      <div class="history-row" id="history-row">
+        <span class="history-empty" id="history-empty">Your generated codes will appear here.</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="panel panel--ink" aria-label="QR code preview">
+    <div class="hero-card">
+      <div class="hero-card__title">Live Preview</div>
+      <p>Test scan before printing for the best result.</p>
+    </div>
+
+    <div class="preview-frame" id="preview-frame">
+      <span class="crop crop--tl" aria-hidden="true"></span>
+      <span class="crop crop--tr" aria-hidden="true"></span>
+      <span class="crop crop--bl" aria-hidden="true"></span>
+      <span class="crop crop--br" aria-hidden="true"></span>
+      <div class="preview-surface">
+        <canvas id="qr-canvas" width="480" height="480"></canvas>
+        <div class="scan-line" id="scan-line" aria-hidden="true"></div>
+      </div>
+    </div>
+
+    <p class="preview-caption" id="preview-caption">Type a destination to generate a code.</p>
+    <div class="preview-status" id="status-line" role="status" aria-live="polite"></div>
+  </section>
+</main>
+
+<section id="contact" class="contact-section">
+  <div class="contact-card">
+    <img src="Logo.png" alt="Surag Patel logo" class="contact-card__image" />
+    <div class="contact-card__content">
+      <p class="eyebrow">Contact Me</p>
+      <h2>Surag Patel</h2>
+      <p>Computer Science, ICT, Cybersecurity, Robotics, 3D Printing, Web Development, and Interactive Media instructor based in Scarborough, Ontario.</p>
+      <p>Surag has 10+ years of teaching and mentoring experience across K–12, post-secondary, and professional training environments, with strong skills in Python, Java, C++, JavaScript, HTML, CSS, React, WordPress, databases, Docker, Git, and STEM education.</p>
+      <div class="contact-actions">
+        <a class="btn btn--primary" href="https://www.linkedin.com/in/suragsp/" target="_blank" rel="noopener">LinkedIn</a>
+        <a class="btn btn--secondary" href="https://github.com/suragsp/" target="_blank" rel="noopener">GitHub</a>
+        <a class="btn btn--ghost" href="Surag%20Patel.pdf" target="_blank" rel="noopener">View Resume</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="footer">
+  <span>Made by Surag</span>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
